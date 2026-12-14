@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Alhaddad – Portfolio Elektrotechnik</title>
+<meta name="description" content="Portfolio von Mohamed Alhaddad, Student der Elektrotechnik für Künstliche Intelligenz an der TH Deggendorf.">
+<style>
+  :root {
+    --ink: #231d1b; --text: #3a3330; --muted: #6e6460;
+    --sand: #e4ddd8; --paper: #f6f3f1; --line: #d6ccc6; --accent: #8a5a44;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--text); background: var(--paper); line-height: 1.6; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(246,243,241,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
+  nav .logo { font-weight: 700; letter-spacing: .08em; color: var(--ink); text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 22px; font-size: 15px; }
+  nav ul a { text-decoration: none; color: var(--muted); }
+  nav ul a:hover { color: var(--ink); }
+
+  .hero { background: var(--ink); color: #fff; padding: 72px 0 64px; }
+  .hero .wrap { display: grid; grid-template-columns: 180px 1fr; gap: 44px; align-items: center; }
+  .hero img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 5px solid var(--sand); }
+  .hero h1 { font-size: 44px; letter-spacing: .06em; line-height: 1.1; font-weight: 700; }
+  .hero .sub { font-size: 19px; color: var(--sand); margin-top: 8px; }
+  .hero .pitch { max-width: 560px; margin-top: 16px; color: #d9d0cb; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .btn { display: inline-block; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: var(--sand); color: var(--ink); }
+  .btn.ghost { border: 1.5px solid #6e6460; color: #fff; }
+  .btn:hover { opacity: .85; }
+
+  section { padding: 64px 0 24px; }
+  section h2 { font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); padding-bottom: 10px; border-bottom: 2px solid var(--ink); margin-bottom: 28px; display: inline-block; }
+  .about p { max-width: 760px; margin-bottom: 12px; font-size: 17px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .card .media { aspect-ratio: 16 / 10; background: var(--sand); }
+  .card .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; color: var(--muted); font-size: 14px; background: repeating-linear-gradient(135deg, var(--sand) 0 14px, #ddd4ce 14px 28px); }
+  .card .ph span { font-size: 34px; color: var(--ink); opacity: .65; }
+  .card .body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+  .card h3 { font-size: 19px; color: var(--ink); margin-bottom: 4px; }
+  .card .ctx { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .card dl { font-size: 15px; }
+  .card dt { font-weight: 700; color: var(--ink); margin-top: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .card dd { margin: 2px 0 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 4px; }
+  .tags li { list-style: none; font-size: 12.5px; background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; color: var(--text); }
+
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .skills div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .skills h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .skills ul { list-style: none; font-size: 15px; }
+  .skills li { padding: 2px 0; }
+
+  .learning { background: #fff; border: 1px dashed var(--accent); border-radius: 10px; padding: 20px 22px; max-width: 760px; }
+
+  .contact { padding-bottom: 64px; }
+  .contact p { font-size: 17px; margin-bottom: 18px; }
+  .contact .btn.primary { background: var(--ink); color: #fff; }
+  .contact .btn.ghost { color: var(--ink); border-color: var(--ink); }
+
+  footer { border-top: 1px solid var(--line); padding: 20px 0; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; justify-items: center; gap: 24px; }
+    .hero h1 { font-size: 34px; }
+    .btns { justify-content: center; }
+    .grid { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">M. ALHADDAD</a>
+    <ul>
+      <li><a href="#ueber-mich">Über mich</a></li>
+      <li><a href="#projekte">Projekte</a></li>
+      <li><a href="#kenntnisse">Kenntnisse</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="bilder/foto.png" alt="Mohamed Alhaddad">
+    <div>
+      <h1>MOHAMED ALHADDAD</h1>
+      <p class="sub">Student der Elektrotechnik für Künstliche Intelligenz · TH Deggendorf</p>
+      <p class="pitch">Ich baue Schaltungen, messe Signale und programmiere Mikrocontroller.
+        Aktuell suche ich ein <strong>Praxissemester</strong> in Elektronik, Embedded Systems oder Messtechnik.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projekte">Projekte ansehen</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/mohamed-alhaddad-eai" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/mohamedalhaddad05" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="about" id="ueber-mich">
+    <h2>Über mich</h2>
+    <p>Ich studiere seit 2025 Elektrotechnik für Künstliche Intelligenz an der Technischen Hochschule Deggendorf.
+      Im Studium habe ich vor allem praktisch im Labor gearbeitet: analoge und digitale Schaltungen aufgebaut,
+      programmierbare Logik eingesetzt und Messsysteme mit Arduino entwickelt.</p>
+    <p>Mich interessiert die Verbindung von Hardware und Software – vom Sensor über den Mikrocontroller bis zur
+      Auswertung der Daten. Ich spreche Deutsch, Englisch und Arabisch und gebe nebenbei Mathematik-Nachhilfe
+      für Ingenieurstudierende.</p>
+  </section>
+
+  <section id="projekte">
+    <h2>Laborprojekte</h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="media" data-icon="⏱" data-label="Foto: Arduino-Aufbau"><img src="bilder/arduino.jpg" alt="Arduino-Messaufbau"></div>
+        <div class="body">
+          <h3>Arduino-Messsystem zur Echtzeit-Datenerfassung</h3>
+          <p class="ctx">Labor · TH Deggendorf</p>
+          <dl>
+            <dt>Ziel</dt><dd>Messwerte mit Sensoren in Echtzeit erfassen und auswerten.</dd>
+            <dt>Meine Arbeit</dt><dd>Messaufbau verdrahtet, Arduino in C++ programmiert und die Messdaten aufbereitet.</dd>
+          </dl>
+          <ul class="tags"><li>Arduino</li><li>C++</li><li>Sensorik</li><li>Datenerfassung</li></ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media" data-icon="⎍" data-label="Foto: Schaltung / Board"><img src="bilder/digital.jpg" alt="Digitale Schaltung"></div>
+        <div class="body">
+          <h3>Digitale Schaltungen auf programmierbarer Logik</h3>
+          <p class="ctx">Labor · TH Deggendorf</p>
+          <dl>
+            <dt>Ziel</dt><dd>Eigene digitale Schaltungen entwerfen und auf GAL- und Altera-Bausteinen umsetzen.</dd>
+            <dt>Meine Arbeit</dt><dd>Multiplexer zur Datenübertragung über wenige Leitungen entworfen, Flip-Flop-Schaltungen
+              für sequenzielle Abläufe aufgebaut, Bausteine programmiert und getestet.</dd>
+          </dl>
+          <ul class="tags"><li>Digitaltechnik</li><li>GAL</li><li>Altera</li><li>Flip-Flops</li><li>Multiplexer</li></ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media" data-icon="∿" data-label="Screenshot: Oszilloskop / LTspice"><img src="bilder/filter.jpg" alt="Filterschaltung und Messung"></div>
+        <div class="body">
+          <h3>Operationsverstärker &amp; aktive Filter</h3>
+          <p class="ctx">Labor · TH Deggendorf</p>
+          <dl>
+            <dt>Ziel</dt><dd>Signale verstärken und das Frequenzverhalten von Filtern analysieren.</dd>
+            <dt>Meine Arbeit</dt><dd>Schaltungen in LTspice simuliert, auf dem Steckbrett aufgebaut und mit dem
+              Oszilloskop gemessen – Simulation und Messung verglichen.</dd>
+          </dl>
+          <ul class="tags"><li>Analogtechnik</li><li>OPV</li><li>LTspice</li><li>Oszilloskop</li></ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media" data-icon="⌁" data-label="Foto: Messaufbau"><img src="bilder/messung.jpg" alt="Messaufbau"></div>
+        <div class="body">
+          <h3>Signalübertragung &amp; physikalische Messungen</h3>
+          <p class="ctx">Labor · TH Deggendorf</p>
+          <dl>
+            <dt>Ziel</dt><dd>Übertragungs- und Materialeigenschaften messtechnisch bestimmen.</dd>
+            <dt>Meine Arbeit</dt><dd>Eigenschaften von Koaxialkabeln bestimmt, optische Instrumente und die
+              Wärmeleitfähigkeit verschiedener Materialien untersucht und ausgewertet.</dd>
+          </dl>
+          <ul class="tags"><li>Messtechnik</li><li>Signalübertragung</li><li>Auswertung</li></ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="kenntnisse">
+    <h2>Kenntnisse</h2>
+    <div class="skills">
+      <div><h3>Elektronik</h3><ul><li>Analoge Schaltungen</li><li>OPV &amp; Filter</li><li>Digitale Logik</li><li>GAL / Altera</li></ul></div>
+      <div><h3>Messtechnik</h3><ul><li>Oszilloskop</li><li>Multimeter</li><li>Strom- &amp; Spannungsmessung</li><li>Datenauswertung</li></ul></div>
+      <div><h3>Software</h3><ul><li>MATLAB</li><li>LTspice</li><li>LabVIEW</li><li>MS Office / Excel</li></ul></div>
+      <div><h3>Programmierung</h3><ul><li>C++ (Arduino)</li><li>Python (Grundlagen)</li><li>Datenstrukturen &amp; Algorithmen</li></ul></div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <h2>Kontakt</h2>
+    <p>Ich freue mich über Angebote für ein Praxissemester – schreiben Sie mir gerne.</p>
+    <div class="btns" style="justify-content:flex-start">
+      <a class="btn primary" href="mailto:medomarwan255@gmail.com">E-Mail schreiben</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/mohamed-alhaddad-eai" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Mohamed Alhaddad · Deggendorf</div>
+</footer>
+
+<script>
+  // Falls ein Projektfoto noch fehlt, wird ein neutraler Platzhalter angezeigt.
+  document.querySelectorAll('.card .media').forEach(function (m) {
+    var img = m.querySelector('img');
+    function ph() { m.innerHTML = '<div class="ph"><span>' + m.dataset.icon + '</span>' + m.dataset.label + '</div>'; }
+    if (img.complete && img.naturalWidth === 0) ph(); else img.addEventListener('error', ph);
+  });
+</script>
+</body>
+</html>
