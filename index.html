@@ -145,7 +145,7 @@
         </div>
         <div class="body">
           <h3>Operationsverstärker, aktive Filter &amp; Fourier-Analyse</h3>
-          <p class="ctx">Messtechnik-Praktikum · TH Deggendorf · Teamarbeit (2 Personen)</p>
+          <p class="ctx">Messtechnik-Labor · TH Deggendorf · Teamarbeit (2 Personen)</p>
           <dl>
             <dt>Ziel</dt><dd>OPV-Grundschaltungen und Filter berechnen, simulieren, aufbauen und messen.</dd>
             <dt>Meine Arbeit</dt><dd>Verstärker, Tiefpass (f<sub>g</sub> = 150 Hz) und Bandpass (B = 30 Hz) dimensioniert und in
@@ -171,7 +171,7 @@
         </div>
         <div class="body">
           <h3>Automatisierte Kennlinienmessung mit LabVIEW</h3>
-          <p class="ctx">Messtechnik-Praktikum · TH Deggendorf · Teamarbeit (2 Personen)</p>
+          <p class="ctx">Messtechnik-Labor · TH Deggendorf · Teamarbeit (2 Personen)</p>
           <dl>
             <dt>Ziel</dt><dd>Strom-Spannungs-Kennlinien von Bauelementen automatisch aufnehmen.</dd>
             <dt>Meine Arbeit</dt><dd>LabVIEW-Programm erstellt: Spannungsrampe (Start, Stopp, Schrittzahl) erzeugen, Messgerät über die
@@ -193,7 +193,7 @@
         </div>
         <div class="body">
           <h3>Signalübertragung auf Koaxialleitungen</h3>
-          <p class="ctx">Messtechnik-Praktikum · TH Deggendorf · Teamarbeit (2 Personen)</p>
+          <p class="ctx">Messtechnik-Labor · TH Deggendorf · Teamarbeit (2 Personen)</p>
           <dl>
             <dt>Ziel</dt><dd>Kennwerte und Übertragungsverhalten von Koaxialkabeln (RG58, RG174) bestimmen.</dd>
             <dt>Meine Arbeit</dt><dd>Leitungsbeläge R', L', C' mit einer Messbrücke bestimmt, Wellenwiderstand aus Leerlauf- und
@@ -230,17 +230,112 @@
         </div>
       </article>
 
+
+      <article class="card">
+        <div class="media">
+          <figure>
+            <a href="bilder/ersatzquelle-kennlinie.jpg" target="_blank"><img src="bilder/ersatzquelle-kennlinie.jpg" alt="Gemessene Glühlampenkennlinien mit grafisch bestimmten Arbeitspunkten"></a>
+            <figcaption>Gemessene Lampenkennlinien mit grafisch bestimmten Arbeitspunkten</figcaption>
+          </figure>
+          <figure>
+            <a href="bilder/ersatzquelle-ltspice.jpg" target="_blank"><img src="bilder/ersatzquelle-ltspice.jpg" alt="LTspice-Simulation der Schaltung mit nichtlinearer Lampe"></a>
+            <figcaption>LTspice-Modell der Lampe aus eigenen Messwerten</figcaption>
+          </figure>
+        </div>
+        <div class="body">
+          <h3>Ersatzspannungsquelle &amp; nichtlineare Widerstände</h3>
+          <p class="ctx">Grundlagen-Elektrotechnik-Labor · TH Deggendorf · Teamarbeit (2 Personen)</p>
+          <dl>
+            <dt>Ziel</dt><dd>Arbeitspunkte einer Glühlampe in verschiedenen Schaltungen berechnen, messen und simulieren.</dd>
+            <dt>Meine Arbeit</dt><dd>Kennlinie der Glühlampe gemessen, Ersatzspannungsquelle (U<sub>0</sub>, R<sub>i</sub>) berechnet und aufgebaut,
+              Arbeitspunkte grafisch und messtechnisch bestimmt – einzeln, in Reihe und parallel. Lampe in LTspice
+              mit einer spannungsgesteuerten Stromquelle aus den eigenen Messwerten modelliert.</dd>
+            <dt>Ergebnis</dt><dd>Messung und Simulation stimmen in allen 4 Schaltungen überein:
+              Strom-Abweichung <strong>unter 1&nbsp;%</strong>, Spannungs-Abweichung <strong>unter 3&nbsp;%</strong>
+              (z.&nbsp;B. 28,28&nbsp;mA gemessen vs. 28,24&nbsp;mA simuliert).</dd>
+          </dl>
+          <ul class="tags"><li>LTspice</li><li>Ersatzspannungsquelle</li><li>Kennlinien</li><li>Multimeter</li></ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media">
+          <figure>
+            <a href="bilder/gal-waschstrasse-zustandsdiagramm.jpg" target="_blank"><img src="bilder/gal-waschstrasse-zustandsdiagramm.jpg" alt="Zustandsdiagramm der Waschstraßensteuerung"></a>
+            <figcaption>Zustandsdiagramm der Waschstraßensteuerung (Moore-Automat)</figcaption>
+          </figure>
+          <figure>
+            <a href="bilder/gal-kv-diagramme.jpg" target="_blank"><img src="bilder/gal-kv-diagramme.jpg" alt="KV-Diagramme des BCD-7-Segment-Decoders"></a>
+            <figcaption>KV-Diagramme für den BCD-7-Segment-Decoder</figcaption>
+          </figure>
+        </div>
+        <div class="body">
+          <h3>Programmierbare Logik: GAL22V10 mit ABEL</h3>
+          <p class="ctx">Digitaltechnik-Labor · TH Deggendorf · Teamarbeit (3 Personen)</p>
+          <dl>
+            <dt>Ziel</dt><dd>Kombinatorische und sequenzielle Schaltungen in ABEL beschreiben und auf einen GAL-Baustein programmieren.</dd>
+            <dt>Meine Arbeit</dt><dd>BCD-7-Segment-Decoder mit KV-Diagrammen vereinfacht, synchronen Mod-5-Vor-/Rückwärtszähler
+              mit D-Flip-Flops entworfen und eine <strong>Waschstraßensteuerung</strong> als Moore-Automat mit 6 Zuständen,
+              6 Sensoreingängen und 7 Ausgängen umgesetzt.</dd>
+            <dt>Ergebnis</dt><dd>Alle 3 Schaltungen in ispLEVER kompiliert, als JEDEC-Datei auf den GAL22V10 programmiert und
+              auf der Simulationsplatine getestet.</dd>
+          </dl>
+          <ul class="tags"><li>ABEL</li><li>GAL22V10</li><li>ispLEVER</li><li>KV-Diagramm</li><li>Zustandsautomat</li></ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media">
+          <figure>
+            <a href="bilder/wechselstrom-simulation.jpg" target="_blank"><img src="bilder/wechselstrom-simulation.jpg" alt="Simulierter Amplitudengang und Ortskurve des Resonanzkreises"></a>
+            <figcaption>Simulierter Amplitudengang und Ortskurve von T(f)</figcaption>
+          </figure>
+        </div>
+        <div class="body">
+          <h3>Komplexe Wechselstromrechnung: Resonanzkreis</h3>
+          <p class="ctx">Grundlagen-Elektrotechnik-Labor · TH Deggendorf · Teamarbeit (2 Personen)</p>
+          <dl>
+            <dt>Ziel</dt><dd>Übertragungsfunktion T(f) eines RLC-Netzwerks berechnen, simulieren und messen.</dd>
+            <dt>Meine Arbeit</dt><dd>T(f) komplex hergeleitet, Resonanzfrequenz berechnet (L = 3&nbsp;mH, C = 4,7&nbsp;µF →
+              f<sub>res</sub> ≈ 1340&nbsp;Hz), Amplitudengang und Ortskurve simuliert. Schaltung auf dem Steckbrett aufgebaut
+              und den Frequenzgang mit Funktionsgenerator und Oszilloskop gemessen (20 Messpunkte, Sweep 100&nbsp;Hz – 3&nbsp;kHz).</dd>
+            <dt>Ergebnis</dt><dd>Resonanzfrequenz aus Einzelmessung und Sweep bestimmt und mit Rechnung und Simulation verglichen.</dd>
+          </dl>
+          <ul class="tags"><li>Wechselstrom</li><li>Resonanz</li><li>Simulation</li><li>Funktionsgenerator</li><li>Oszilloskop</li></ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media">
+          <figure>
+            <a href="bilder/drehstrom-zeigerdiagramm.jpg" target="_blank"><img src="bilder/drehstrom-zeigerdiagramm.jpg" alt="Zeigerdiagramm eines symmetrischen Drehstromsystems"></a>
+            <figcaption>Zeigerdiagramm des Drehstromsystems</figcaption>
+          </figure>
+        </div>
+        <div class="body">
+          <h3>Mehrphasensysteme (Drehstrom)</h3>
+          <p class="ctx">Grundlagen-Elektrotechnik-Labor · TH Deggendorf · Teamarbeit (2 Personen)</p>
+          <dl>
+            <dt>Ziel</dt><dd>Spannungen, Ströme und Leistung in Stern- und Dreieckschaltungen untersuchen.</dd>
+            <dt>Meine Arbeit</dt><dd>Strang- und Leiterspannungen mit Phasenlage am Oszilloskop gemessen, symmetrische und
+              unsymmetrische Last (mit 2,2&nbsp;µF-Kondensator) mit und ohne Neutralleiter untersucht, Zeigerdiagramme
+              erstellt, Leistungsmessung mit der Aron-Schaltung vorbereitet.</dd>
+            <dt>Ergebnis</dt><dd>Sternpunktverschiebung bei unsymmetrischer Last nachgewiesen und Wirkleistungen aus den Messwerten berechnet.</dd>
+          </dl>
+          <ul class="tags"><li>Drehstrom</li><li>Zeigerdiagramm</li><li>Neutralleiter</li><li>Leistungsmessung</li></ul>
+        </div>
+      </article>
+
     </div>
-    <p class="more">Weitere Laborversuche: Multiplexer- und Flip-Flop-Schaltungen auf GAL-Bausteinen, Arduino-Messsysteme,
-      optische Instrumente und Wärmeleitfähigkeit von Materialien.</p>
+    <p class="more">Weitere Laborversuche: Arduino-Messsysteme, optische Instrumente und Wärmeleitfähigkeit von Materialien.</p>
   </section>
 
   <section id="kenntnisse">
     <h2>Kenntnisse</h2>
     <div class="skills">
       <div><h3>Elektronik</h3><ul><li>Analoge Schaltungen</li><li>OPV &amp; Filter</li><li>Digitale Logik</li><li>GAL / Altera-FPGA</li><li>Zustandsautomaten</li></ul></div>
-      <div><h3>Messtechnik</h3><ul><li>Oszilloskop</li><li>Multimeter</li><li>Strom- &amp; Spannungsmessung</li><li>Datenauswertung</li></ul></div>
-      <div><h3>Software</h3><ul><li>MATLAB</li><li>LTspice</li><li>LabVIEW</li><li>Quartus</li><li>MS Office / Excel</li></ul></div>
+      <div><h3>Messtechnik</h3><ul><li>Oszilloskop</li><li>Multimeter</li><li>Strom- &amp; Spannungsmessung</li><li>Funktionsgenerator</li><li>Datenauswertung</li></ul></div>
+      <div><h3>Software</h3><ul><li>MATLAB</li><li>LTspice</li><li>LabVIEW</li><li>Quartus</li><li>ispLEVER (ABEL)</li><li>MS Office / Excel</li></ul></div>
       <div><h3>Programmierung</h3><ul><li>C++ (Arduino)</li><li>Python (Grundlagen)</li><li>Datenstrukturen &amp; Algorithmen</li></ul></div>
     </div>
   </section>
