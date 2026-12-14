@@ -39,19 +39,26 @@
   section h2 { font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); padding-bottom: 10px; border-bottom: 2px solid var(--ink); margin-bottom: 28px; display: inline-block; }
   .about p { max-width: 760px; margin-bottom: 12px; font-size: 17px; }
 
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-  .card .media { aspect-ratio: 16 / 10; background: var(--sand); }
-  .card .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .card .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; color: var(--muted); font-size: 14px; background: repeating-linear-gradient(135deg, var(--sand) 0 14px, #ddd4ce 14px 28px); }
-  .card .ph span { font-size: 34px; color: var(--ink); opacity: .65; }
-  .card .body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; grid-template-columns: 1.15fr 1fr; }
+  .card .media { background: #fff; display: grid; gap: 2px; grid-auto-rows: 1fr; }
+  .card .media a { display: block; background: #fff; overflow: hidden; min-height: 190px; }
+  .card .media img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .25s; }
+  .card .media a:hover img { transform: scale(1.03); }
+  .card .media img.photo { object-fit: cover; }
+  .card .media figcaption { font-size: 12px; color: var(--muted); padding: 4px 10px; background: var(--paper); }
+  .card figure { display: flex; flex-direction: column; background: #fff; }
+  .card figure a { flex: 1; }
+  .card .media:has(figure + figure) figure a { flex: none; height: 220px; }
+  .card .media:has(figure + figure) { grid-auto-rows: auto; align-content: start; }
+  .card .body { padding: 24px 26px 24px; display: flex; flex-direction: column; }
   .card h3 { font-size: 19px; color: var(--ink); margin-bottom: 4px; }
   .card .ctx { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
   .card dl { font-size: 15px; }
   .card dt { font-weight: 700; color: var(--ink); margin-top: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
   .card dd { margin: 2px 0 0; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 4px; }
+  .more { margin-top: 22px; color: var(--muted); font-size: 15px; max-width: 760px; }
   .tags li { list-style: none; font-size: 12.5px; background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; color: var(--text); }
 
   .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
@@ -74,7 +81,7 @@
     .hero .wrap { grid-template-columns: 1fr; text-align: center; justify-items: center; gap: 24px; }
     .hero h1 { font-size: 34px; }
     .btns { justify-content: center; }
-    .grid { grid-template-columns: 1fr; }
+    .card { grid-template-columns: 1fr; }
     .skills { grid-template-columns: 1fr 1fr; }
   }
 </style>
@@ -104,7 +111,6 @@
       <div class="btns">
         <a class="btn primary" href="#projekte">Projekte ansehen</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/mohamed-alhaddad-eai" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn ghost" href="https://github.com/mohamedalhaddad05" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </div>
@@ -116,7 +122,7 @@
     <h2>Über mich</h2>
     <p>Ich studiere seit 2025 Elektrotechnik für Künstliche Intelligenz an der Technischen Hochschule Deggendorf.
       Im Studium habe ich vor allem praktisch im Labor gearbeitet: analoge und digitale Schaltungen aufgebaut,
-      programmierbare Logik eingesetzt und Messsysteme mit Arduino entwickelt.</p>
+      digitale Schaltungen auf FPGAs umgesetzt und Messungen mit LabVIEW automatisiert.</p>
     <p>Mich interessiert die Verbindung von Hardware und Software – vom Sensor über den Mikrocontroller bis zur
       Auswertung der Daten. Ich spreche Deutsch, Englisch und Arabisch und gebe nebenbei Mathematik-Nachhilfe
       für Ingenieurstudierende.</p>
@@ -127,69 +133,114 @@
     <div class="grid">
 
       <article class="card">
-        <div class="media" data-icon="⏱" data-label="Foto: Arduino-Aufbau"><img src="bilder/arduino.jpg" alt="Arduino-Messaufbau"></div>
+        <div class="media">
+          <figure>
+            <a href="bilder/opv-platine.jpg" target="_blank"><img class="photo" src="bilder/opv-platine.jpg" alt="Selbst gelöteter Bandpassfilter auf Lochrasterplatine"></a>
+            <figcaption>Selbst gelöteter Bandpassfilter (f<sub>m</sub> 50–500 Hz einstellbar)</figcaption>
+          </figure>
+          <figure>
+            <a href="bilder/opv-oszilloskop.jpg" target="_blank"><img class="photo" src="bilder/opv-oszilloskop.jpg" alt="Oszilloskop: Schmitt-Trigger mit Sinus-Eingang und Rechteck-Ausgang"></a>
+            <figcaption>Schmitt-Trigger am Oszilloskop: Sinus rein, Rechteck raus (1 kHz)</figcaption>
+          </figure>
+        </div>
         <div class="body">
-          <h3>Arduino-Messsystem zur Echtzeit-Datenerfassung</h3>
-          <p class="ctx">Labor · TH Deggendorf</p>
+          <h3>Operationsverstärker, aktive Filter &amp; Fourier-Analyse</h3>
+          <p class="ctx">Messtechnik-Praktikum · TH Deggendorf · Teamarbeit (2 Personen)</p>
           <dl>
-            <dt>Ziel</dt><dd>Messwerte mit Sensoren in Echtzeit erfassen und auswerten.</dd>
-            <dt>Meine Arbeit</dt><dd>Messaufbau verdrahtet, Arduino in C++ programmiert und die Messdaten aufbereitet.</dd>
+            <dt>Ziel</dt><dd>OPV-Grundschaltungen und Filter berechnen, simulieren, aufbauen und messen.</dd>
+            <dt>Meine Arbeit</dt><dd>Verstärker, Tiefpass (f<sub>g</sub> = 150 Hz) und Bandpass (B = 30 Hz) dimensioniert und in
+              LTspice simuliert. Bandpass mit einstellbarer Mittenfrequenz (50–500 Hz) auf Lochrasterplatine gelötet.
+              Spannungsfolger, Integrator, Schmitt-Trigger und Multivibrator aufgebaut und am Oszilloskop vermessen.</dd>
+            <dt>Ergebnis</dt><dd>Mit dem eigenen Bandpass die Fourier-Komponenten von Rechteck- und Sägezahnsignal gemessen
+              und mit der Theorie verglichen.</dd>
           </dl>
-          <ul class="tags"><li>Arduino</li><li>C++</li><li>Sensorik</li><li>Datenerfassung</li></ul>
+          <ul class="tags"><li>OPV</li><li>Aktive Filter</li><li>LTspice</li><li>Löten</li><li>Oszilloskop</li><li>Fourier</li></ul>
         </div>
       </article>
 
       <article class="card">
-        <div class="media" data-icon="⎍" data-label="Foto: Schaltung / Board"><img src="bilder/digital.jpg" alt="Digitale Schaltung"></div>
+        <div class="media">
+          <figure>
+            <a href="bilder/labview-blockdiagramm.jpg" target="_blank"><img src="bilder/labview-blockdiagramm.jpg" alt="LabVIEW-Blockdiagramm der Messsteuerung"></a>
+            <figcaption>LabVIEW-Blockdiagramm der Messsteuerung</figcaption>
+          </figure>
+          <figure>
+            <a href="bilder/labview-kennlinie.jpg" target="_blank"><img src="bilder/labview-kennlinie.jpg" alt="Gemessene Kennlinie im LabVIEW-Frontpanel"></a>
+            <figcaption>Automatisch aufgenommene Kennlinie</figcaption>
+          </figure>
+        </div>
         <div class="body">
-          <h3>Digitale Schaltungen auf programmierbarer Logik</h3>
-          <p class="ctx">Labor · TH Deggendorf</p>
+          <h3>Automatisierte Kennlinienmessung mit LabVIEW</h3>
+          <p class="ctx">Messtechnik-Praktikum · TH Deggendorf · Teamarbeit (2 Personen)</p>
           <dl>
-            <dt>Ziel</dt><dd>Eigene digitale Schaltungen entwerfen und auf GAL- und Altera-Bausteinen umsetzen.</dd>
-            <dt>Meine Arbeit</dt><dd>Multiplexer zur Datenübertragung über wenige Leitungen entworfen, Flip-Flop-Schaltungen
-              für sequenzielle Abläufe aufgebaut, Bausteine programmiert und getestet.</dd>
+            <dt>Ziel</dt><dd>Strom-Spannungs-Kennlinien von Bauelementen automatisch aufnehmen.</dd>
+            <dt>Meine Arbeit</dt><dd>LabVIEW-Programm erstellt: Spannungsrampe (Start, Stopp, Schrittzahl) erzeugen, Messgerät über die
+              serielle Schnittstelle ansteuern, Strom über Shunt-Widerstand messen, Kennlinie live als XY-Graph darstellen,
+              automatischer Abbruch bei Maximalstrom.</dd>
+            <dt>Ergebnis</dt><dd>Kennlinien von 11 Bauelementen gemessen und verglichen: Si-, Schottky-, Germanium- und Z-Diode,
+              LED, Widerstand, Glühlampe, PTC-Sicherung und LDR.</dd>
           </dl>
-          <ul class="tags"><li>Digitaltechnik</li><li>GAL</li><li>Altera</li><li>Flip-Flops</li><li>Multiplexer</li></ul>
+          <ul class="tags"><li>LabVIEW</li><li>Messautomatisierung</li><li>Serielle Schnittstelle</li><li>Kennlinien</li></ul>
         </div>
       </article>
 
       <article class="card">
-        <div class="media" data-icon="∿" data-label="Screenshot: Oszilloskop / LTspice"><img src="bilder/filter.jpg" alt="Filterschaltung und Messung"></div>
+        <div class="media">
+          <figure>
+            <a href="bilder/koax-reflexion.jpg" target="_blank"><img src="bilder/koax-reflexion.jpg" alt="Oszillogramme der Pulsreflexion bei Leerlauf und Kurzschluss"></a>
+            <figcaption>Pulsreflexion bei Leerlauf und Kurzschluss (RG58, 50 m / 100 m)</figcaption>
+          </figure>
+        </div>
         <div class="body">
-          <h3>Operationsverstärker &amp; aktive Filter</h3>
-          <p class="ctx">Labor · TH Deggendorf</p>
+          <h3>Signalübertragung auf Koaxialleitungen</h3>
+          <p class="ctx">Messtechnik-Praktikum · TH Deggendorf · Teamarbeit (2 Personen)</p>
           <dl>
-            <dt>Ziel</dt><dd>Signale verstärken und das Frequenzverhalten von Filtern analysieren.</dd>
-            <dt>Meine Arbeit</dt><dd>Schaltungen in LTspice simuliert, auf dem Steckbrett aufgebaut und mit dem
-              Oszilloskop gemessen – Simulation und Messung verglichen.</dd>
+            <dt>Ziel</dt><dd>Kennwerte und Übertragungsverhalten von Koaxialkabeln (RG58, RG174) bestimmen.</dd>
+            <dt>Meine Arbeit</dt><dd>Leitungsbeläge R', L', C' mit einer Messbrücke bestimmt, Wellenwiderstand aus Leerlauf- und
+              Kurzschlussmessung berechnet, Pulslaufzeit und Phasengeschwindigkeit gemessen.</dd>
+            <dt>Ergebnis</dt><dd>Reflexionen bei verschiedenen Abschlüssen, Mehrfachechos bei Fehlanpassung, Kabeldämpfung und
+              Leistungsanpassung am Oszilloskop untersucht und ausgewertet.</dd>
           </dl>
-          <ul class="tags"><li>Analogtechnik</li><li>OPV</li><li>LTspice</li><li>Oszilloskop</li></ul>
+          <ul class="tags"><li>Hochfrequenz</li><li>Wellenwiderstand</li><li>Messbrücke</li><li>Oszilloskop</li></ul>
         </div>
       </article>
 
       <article class="card">
-        <div class="media" data-icon="⌁" data-label="Foto: Messaufbau"><img src="bilder/messung.jpg" alt="Messaufbau"></div>
+        <div class="media">
+          <figure>
+            <a href="bilder/altera-frequenzteiler.jpg" target="_blank"><img src="bilder/altera-frequenzteiler.jpg" alt="Quartus-Schaltplan des programmierbaren Frequenzteilers"></a>
+            <figcaption>Programmierbarer Frequenzteiler (Quartus-Schaltplan)</figcaption>
+          </figure>
+          <figure>
+            <a href="bilder/altera-zustandsautomat.jpg" target="_blank"><img src="bilder/altera-zustandsautomat.jpg" alt="Zustandsdiagramm der Bitfolgeerkennung"></a>
+            <figcaption>Zustandsautomat zur Bitfolgeerkennung</figcaption>
+          </figure>
+        </div>
         <div class="body">
-          <h3>Signalübertragung &amp; physikalische Messungen</h3>
-          <p class="ctx">Labor · TH Deggendorf</p>
+          <h3>Digitale Schaltungen auf Altera-FPGA</h3>
+          <p class="ctx">Digitaltechnik-Labor · TH Deggendorf · Teamarbeit (2 Personen)</p>
           <dl>
-            <dt>Ziel</dt><dd>Übertragungs- und Materialeigenschaften messtechnisch bestimmen.</dd>
-            <dt>Meine Arbeit</dt><dd>Eigenschaften von Koaxialkabeln bestimmt, optische Instrumente und die
-              Wärmeleitfähigkeit verschiedener Materialien untersucht und ausgewertet.</dd>
+            <dt>Ziel</dt><dd>Digitale Schaltungen in Quartus entwerfen, simulieren und auf dem Altera-Baustein testen.</dd>
+            <dt>Meine Arbeit</dt><dd>Programmierbaren Frequenzteiler aus drei 74163-Zählern und Flip-Flops aufgebaut
+              (Teilerverhältnis über Eingänge einstellbar, 50 % Tastgrad). Zustandsautomat mit 12 Zuständen zur
+              Erkennung einer Bitfolge entworfen.</dd>
+            <dt>Ergebnis</dt><dd>Beide Schaltungen per Simulation (Timing-Diagramm) verifiziert und den Pins des Boards zugewiesen.</dd>
           </dl>
-          <ul class="tags"><li>Messtechnik</li><li>Signalübertragung</li><li>Auswertung</li></ul>
+          <ul class="tags"><li>Quartus</li><li>Altera / FPGA</li><li>Zähler</li><li>Flip-Flops</li><li>Zustandsautomat</li></ul>
         </div>
       </article>
 
     </div>
+    <p class="more">Weitere Laborversuche: Multiplexer- und Flip-Flop-Schaltungen auf GAL-Bausteinen, Arduino-Messsysteme,
+      optische Instrumente und Wärmeleitfähigkeit von Materialien.</p>
   </section>
 
   <section id="kenntnisse">
     <h2>Kenntnisse</h2>
     <div class="skills">
-      <div><h3>Elektronik</h3><ul><li>Analoge Schaltungen</li><li>OPV &amp; Filter</li><li>Digitale Logik</li><li>GAL / Altera</li></ul></div>
+      <div><h3>Elektronik</h3><ul><li>Analoge Schaltungen</li><li>OPV &amp; Filter</li><li>Digitale Logik</li><li>GAL / Altera-FPGA</li><li>Zustandsautomaten</li></ul></div>
       <div><h3>Messtechnik</h3><ul><li>Oszilloskop</li><li>Multimeter</li><li>Strom- &amp; Spannungsmessung</li><li>Datenauswertung</li></ul></div>
-      <div><h3>Software</h3><ul><li>MATLAB</li><li>LTspice</li><li>LabVIEW</li><li>MS Office / Excel</li></ul></div>
+      <div><h3>Software</h3><ul><li>MATLAB</li><li>LTspice</li><li>LabVIEW</li><li>Quartus</li><li>MS Office / Excel</li></ul></div>
       <div><h3>Programmierung</h3><ul><li>C++ (Arduino)</li><li>Python (Grundlagen)</li><li>Datenstrukturen &amp; Algorithmen</li></ul></div>
     </div>
   </section>
@@ -209,13 +260,5 @@
   <div class="wrap">© 2026 Mohamed Alhaddad · Deggendorf</div>
 </footer>
 
-<script>
-  // Falls ein Projektfoto noch fehlt, wird ein neutraler Platzhalter angezeigt.
-  document.querySelectorAll('.card .media').forEach(function (m) {
-    var img = m.querySelector('img');
-    function ph() { m.innerHTML = '<div class="ph"><span>' + m.dataset.icon + '</span>' + m.dataset.label + '</div>'; }
-    if (img.complete && img.naturalWidth === 0) ph(); else img.addEventListener('error', ph);
-  });
-</script>
 </body>
 </html>
