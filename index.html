@@ -61,7 +61,7 @@
   .more { margin-top: 22px; color: var(--muted); font-size: 15px; max-width: 760px; }
   .tags li { list-style: none; font-size: 12.5px; background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; color: var(--text); }
 
-  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
   .skills div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
   .skills h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
   .skills ul { list-style: none; font-size: 15px; }
@@ -170,17 +170,16 @@
           </figure>
         </div>
         <div class="body">
-          <h3>Automatisierte Kennlinienmessung mit LabVIEW</h3>
+          <h3>Automatisierte Kennlinienmessung mit LabVIEW &amp; Arduino</h3>
           <p class="ctx">Messtechnik-Labor · TH Deggendorf · Teamarbeit (2 Personen)</p>
           <dl>
-            <dt>Ziel</dt><dd>Strom-Spannungs-Kennlinien von Bauelementen automatisch aufnehmen.</dd>
-            <dt>Meine Arbeit</dt><dd>LabVIEW-Programm erstellt: Spannungsrampe (Start, Stopp, Schrittzahl) erzeugen, Messgerät über die
-              serielle Schnittstelle ansteuern, Strom über Shunt-Widerstand messen, Kennlinie live als XY-Graph darstellen,
+            <dt>Ziel</dt><dd>Strom-Spannungs-Kennlinien von Bauelementen automatisch aufnehmen – mit einem Arduino als Messinterface.</dd>
+            <dt>Meine Arbeit</dt><dd>LabVIEW-Programm erstellt: Spannungsrampe (Start, Stopp, Schrittzahl) erzeugen, Messgerät über die               serielle Schnittstelle ansteuern, Strom über Shunt-Widerstand messen, Kennlinie live als XY-Graph darstellen,
               automatischer Abbruch bei Maximalstrom.</dd>
             <dt>Ergebnis</dt><dd>Kennlinien von 11 Bauelementen gemessen und verglichen: Si-, Schottky-, Germanium- und Z-Diode,
               LED, Widerstand, Glühlampe, PTC-Sicherung und LDR.</dd>
           </dl>
-          <ul class="tags"><li>LabVIEW</li><li>Messautomatisierung</li><li>Serielle Schnittstelle</li><li>Kennlinien</li></ul>
+          <ul class="tags"><li>LabVIEW</li><li>Arduino</li><li>Messautomatisierung</li><li>Serielle Schnittstelle</li><li>Kennlinien</li></ul>
         </div>
       </article>
 
@@ -326,8 +325,29 @@
         </div>
       </article>
 
+      <article class="card">
+        <div class="media">
+          <figure>
+            <a href="bilder/temperaturregelung-aufbau.jpg" target="_blank"><img class="photo" src="bilder/temperaturregelung-aufbau.jpg" alt="Laboraufbau der Temperaturregelung mit Reglerplatine und Potis für Kp, KI und TD"></a>
+            <figcaption>Laboraufbau: Reglerplatine, Sollwert-Potis und Parameter-Potis für K<sub>P</sub>, K<sub>I</sub>, T<sub>D</sub></figcaption>
+          </figure>
+        </div>
+        <div class="body">
+          <h3>Temperaturregelung mit P-, PI- und PID-Regler</h3>
+          <p class="ctx">Regelungstechnik-Labor · TH Deggendorf</p>
+          <dl>
+            <dt>Ziel</dt><dd>Eine reale Temperaturregelstrecke (Heizwiderstand mit Triac-Stellglied, Lüfter, PT1000-Sensor) identifizieren und passende Regler auslegen.</dd>
+            <dt>Meine Arbeit</dt><dd>Sprungantwort der Strecke mit PC-Messwerterfassung aufgenommen, mit dem Wendetangentenverfahren
+              Verzugszeit T<sub>u</sub>, Ausgleichszeit T<sub>g</sub> und Streckenverstärkung K<sub>S</sub> bestimmt,
+              Reglerparameter nach <strong>Ziegler/Nichols</strong> berechnet und an der OPV-Reglerplatine über Jumper und Potis eingestellt.</dd>
+            <dt>Ergebnis</dt><dd>P-, PI- und PID-Regler an der realen Strecke getestet (Sollwert 50&nbsp;°C) und ihr Einschwingverhalten verglichen.</dd>
+          </dl>
+          <ul class="tags"><li>Regelungstechnik</li><li>PID-Regler</li><li>Ziegler/Nichols</li><li>Sprungantwort</li><li>PT1000</li></ul>
+        </div>
+      </article>
+
     </div>
-    <p class="more">Weitere Laborversuche: Arduino-Messsysteme, optische Instrumente und Wärmeleitfähigkeit von Materialien.</p>
+    <p class="more">Weitere Laborversuche: optische Instrumente und Wärmeleitfähigkeit von Materialien.</p>
   </section>
 
   <section id="kenntnisse">
@@ -335,6 +355,7 @@
     <div class="skills">
       <div><h3>Elektronik</h3><ul><li>Analoge Schaltungen</li><li>OPV &amp; Filter</li><li>Digitale Logik</li><li>GAL / Altera-FPGA</li><li>Zustandsautomaten</li></ul></div>
       <div><h3>Messtechnik</h3><ul><li>Oszilloskop</li><li>Multimeter</li><li>Strom- &amp; Spannungsmessung</li><li>Funktionsgenerator</li><li>Datenauswertung</li></ul></div>
+      <div><h3>Regelungstechnik</h3><ul><li>Sprungantwort</li><li>Ziegler/Nichols</li><li>P-, PI-, PID-Regler</li></ul></div>
       <div><h3>Software</h3><ul><li>MATLAB</li><li>LTspice</li><li>LabVIEW</li><li>Quartus</li><li>ispLEVER (ABEL)</li><li>MS Office / Excel</li></ul></div>
       <div><h3>Programmierung</h3><ul><li>C++ (Arduino)</li><li>Python (Grundlagen)</li><li>Datenstrukturen &amp; Algorithmen</li></ul></div>
     </div>
